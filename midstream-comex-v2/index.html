@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo Negocio - Servicio COMEX Midstream</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://www.ocensa.com.co/Style%20Library/images/logo_ocensa.png" alt="OCENSA" class="logo">
+                <h2>MIDSTREAM</h2>
+            </div>
+            <nav>
+                <ul class="sidebar-menu">
+                    <li data-tab="dashboard" class="active"><i class="fas fa-th-large"></i><span>Dashboard</span></li>
+                    <li data-tab="supuestos"><i class="fas fa-sliders-h"></i><span>Supuestos</span></li>
+                    <li data-tab="capex"><i class="fas fa-tools"></i><span>Inversión (CAPEX)</span></li>
+                    <li data-tab="personal"><i class="fas fa-users"></i><span>Personal (Nómina)</span></li>
+                    <li data-tab="opex"><i class="fas fa-wallet"></i><span>Costos (OPEX)</span></li>
+                    <li data-tab="ingresos"><i class="fas fa-chart-line"></i><span>Ingresos</span></li>
+                    <li data-tab="pl"><i class="fas fa-file-invoice-dollar"></i><span>Estado de Resultados</span></li>
+                    <li data-tab="sensitivity"><i class="fas fa-balance-scale"></i><span>Sensibilidades</span></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Modelo Negocio - Servicio COMEX Midstream</h1>
+                    <p>Visión Financiera Estratégica (Valores en USD)</p>
+                </div>
+                <div class="header-actions">
+                    <select id="mainScenarioSelect" class="scenario-dropdown">
+                        <option value="0">Escenario Base (OCENSA 100%)</option>
+                        <option value="1">Conservador (50% ODL)</option>
+                        <option value="2">Moderado (100% ODL + 20% CENIT)</option>
+                        <option value="3">Agresivo (100% ODL + 50% CENIT)</option>
+                        <option value="4">Full Capture (100% ODL + 100% CENIT)</option>
+                    </select>
+                    <button class="btn-primary"><i class="fas fa-download"></i> Reporte</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <section id="dashboardTab" class="tab-content active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">VAN (NPV)</span>
+                        <h2 id="kpiVan">$0</h2>
+                        <span class="kpi-trend up"><i class="fas fa-arrow-up"></i> Rentable</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">TIR (IRR)</span>
+                        <h2 id="kpiTir">0%</h2>
+                        <span class="kpi-tag">Anual</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">EBITDA Año 1</span>
+                        <h2 id="kpiEbitda">$0</h2>
+                        <span class="kpi-tag">USD</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Payback</span>
+                        <h2 id="kpiPayback">0 Años</h2>
+                        <span class="kpi-tag">Recuperación</span>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="chart-card main-chart">
+                        <h3>Evolución Financiera (Ingresos vs OPEX)</h3>
+                        <canvas id="mainFinanceChart"></canvas>
+                    </div>
+                    <div class="chart-card side-chart">
+                        <h3>Distribución de Volumen por Cliente</h3>
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPEX Tab -->
+            <section id="capexTab" class="tab-content">
+                <div class="detail-layout">
+                    <div class="table-card">
+                        <h3>Detalle de la Inversión Inicial (CAPEX)</h3>
+                        <div class="table-responsive">
+                            <table class="financial-table">
+                                <thead>
+                                    <tr>
+                                        <th>Concepto</th>
+                                        <th>Cant.</th>
+                                        <th>Unitario (USD)</th>
+                                        <th>Total (USD)</th>
+                                        <th>% Part.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="capexBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Composición del CAPEX</h3>
+                        <canvas id="capexDonut"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal Tab -->
+            <section id="personalTab" class="tab-content">
+                <div class="detail-layout">
+                    <div class="table-card full-width">
+                        <h3>1. Cantidad de Personal (Headcount)</h3>
+                        <div class="table-responsive">
+                            <table class="financial-table">
+                                <thead id="personalQtyHeader"></thead>
+                                <tbody id="personalQtyBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="table-card full-width">
+                        <h3>2. Costo de Nómina (USD Anual)</h3>
+                        <div class="table-responsive">
+                            <table class="financial-table">
+                                <thead id="personalHeader"></thead>
+                                <tbody id="personalBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OPEX Tab -->
+            <section id="opexTab" class="tab-content">
+                <div class="detail-layout">
+                    <div class="table-card">
+                        <h3>Costos y Gastos Mensuales (OPEX)</h3>
+                        <div class="table-responsive">
+                            <table class="financial-table">
+                                <thead>
+                                    <tr>
+                                        <th>Categoría de Gasto</th>
+                                        <th>Mensual (USD)</th>
+                                        <th>Anual (USD)</th>
+                                        <th>% Part.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="opexBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Estructura de Gastos</h3>
+                        <canvas id="opexDonut"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ingresos Tab -->
+            <section id="ingresosTab" class="tab-content">
+                <div class="detail-layout">
+                    <div class="table-card">
+                        <h3>Desglose de Líneas de Servicio</h3>
+                        <div class="table-responsive">
+                            <table class="financial-table">
+                                <thead>
+                                    <tr>
+                                        <th>Línea de Servicio</th>
+                                        <th>Base de Cálculo</th>
+                                        <th>Anual (USD)</th>
+                                        <th>% Part.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ingresosBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="charts-col">
+                        <div class="chart-card half-height">
+                            <h3>Mix por Cliente (Composición)</h3>
+                            <canvas id="ingresosMarketDonut"></canvas>
+                        </div>
+                        <div class="chart-card half-height">
+                            <h3>Mix por Servicio (Naturaleza)</h3>
+                            <canvas id="ingresosServiceBar"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- P&L Tab -->
+            <section id="plTab" class="tab-content">
+                <div class="table-card full-width">
+                    <h3>Estado de Resultados Proyectado (USD)</h3>
+                    <div class="table-responsive">
+                        <table class="financial-table detailed">
+                            <thead id="plHeader"></thead>
+                            <tbody id="plBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Supuestos Tab -->
+            <section id="supuestosTab" class="tab-content">
+                <div class="supuestos-grid">
+                    <!-- 1. Financieros -->
+                    <div class="supuesto-card">
+                        <h3><i class="fas fa-university"></i> 1. Financieros</h3>
+                        <div class="slider-group">
+                            <label>WACC (%) <span id="waccVal">13.24%</span></label>
+                            <input type="range" id="waccSlider" min="8" max="25" step="0.1" value="13.2">
+                        </div>
+                        <div class="slider-group">
+                            <label>Impuesto Renta (%) <span id="taxVal">20%</span></label>
+                            <input type="range" id="taxSlider" min="0" max="40" step="1" value="20">
+                        </div>
+                        <div class="slider-group">
+                            <label>Horizonte (Años) <span id="horizonVal">10</span></label>
+                            <input type="range" id="horizonSlider" min="5" max="20" step="1" value="10">
+                        </div>
+                    </div>
+
+                    <!-- 2. Operativos -->
+                    <div class="supuesto-card">
+                        <h3><i class="fas fa-boxes"></i> 2. Operativos</h3>
+                        <div class="slider-group">
+                            <label>Área Techada (m²) <span id="areaTechadaVal">557</span></label>
+                            <input type="range" id="areaTechadaSlider" min="200" max="2000" step="10" value="557">
+                        </div>
+                        <div class="slider-group">
+                            <label>Área Patio (m²) <span id="areaPatioVal">1000</span></label>
+                            <input type="range" id="areaPatioSlider" min="500" max="5000" step="100" value="1000">
+                        </div>
+                        <div class="slider-group">
+                            <label>Ocupación Bodega (%) <span id="occupancyVal">85%</span></label>
+                            <input type="range" id="occupancySlider" min="50" max="100" step="5" value="85">
+                        </div>
+                    </div>
+
+                    <!-- 3. Tarifarios -->
+                    <div class="supuesto-card">
+                        <h3><i class="fas fa-tags"></i> 3. Tarifarios</h3>
+                        <div class="slider-group">
+                            <label>Tarifa Área Techada ($/m²) <span id="priceBodegaVal">$85</span></label>
+                            <input type="range" id="priceBodegaSlider" min="0" max="150" step="1" value="85">
+                        </div>
+                        <div class="slider-group">
+                            <label>Tarifa Patio ($/m²) <span id="pricePatioVal">$15</span></label>
+                            <input type="range" id="pricePatioSlider" min="0" max="50" step="1" value="15">
+                        </div>
+                        <div class="slider-group">
+                            <label>Fee Gestión Expansión (%) <span id="tariffVal">12%</span></label>
+                            <input type="range" id="tariffSlider" min="5" max="25" step="0.5" value="12">
+                        </div>
+                    </div>
+
+                    <!-- 4. Macroeconómicos -->
+                    <div class="supuesto-card">
+                        <h3><i class="fas fa-globe-americas"></i> 4. Macroeconómicos</h3>
+                        <div class="slider-group">
+                            <label>Inflación (IPC %) <span id="ipcVal">6.5%</span></label>
+                            <input type="range" id="ipcSlider" min="2" max="15" step="0.1" value="6.5">
+                        </div>
+                        <div class="slider-group">
+                            <label>Costo Operat. (IPP %) <span id="ippVal">5.5%</span></label>
+                            <input type="range" id="ippSlider" min="2" max="15" step="0.1" value="5.5">
+                        </div>
+                        <div class="slider-group">
+                            <label>TRM (COP/USD) <span id="trmVal">4,100</span></label>
+                            <input type="range" id="trmSlider" min="3500" max="5000" step="10" value="4100">
+                        </div>
+                    </div>
+
+                    <!-- 5. Proyección de Captura -->
+                    <div class="supuesto-card full-width">
+                        <h3><i class="fas fa-bullseye"></i> 5. Proyección de Captura de Mercado</h3>
+                        <div class="slider-group">
+                            <label>Captura ODL (%) <span id="odlVal">0%</span></label>
+                            <input type="range" id="odlSlider" min="0" max="100" step="5" value="0">
+                        </div>
+                        <div class="slider-group">
+                            <label>Captura CENIT (%) <span id="cenitVal">0%</span></label>
+                            <input type="range" id="cenitSlider" min="0" max="100" step="5" value="0">
+                        </div>
+                        <div class="table-responsive">
+                            <table class="financial-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cliente Estratégico</th>
+                                        <th>Potencial Total (USD)</th>
+                                        <th>% Captura</th>
+                                        <th>Volumen Gestionado (USD)</th>
+                                        <th>Ingreso Anual (Fee)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="captureBody"></tbody>
+                                <tfoot>
+                                    <tr class="total-row">
+                                        <td colspan="4">TOTAL FEE ANUAL ESTIMADO</td>
+                                        <td id="totalFeeVal">$0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sensitivity Tab -->
+            <section id="sensitivityTab" class="tab-content">
+                <div class="table-card full-width">
+                    <h3>Análisis de Sensibilidad (TIR %)</h3>
+                    <div class="table-responsive">
+                        <table class="financial-table">
+                            <thead id="sensHeader"></thead>
+                            <tbody id="sensBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+Actúa como un arquitecto de software senior y experto en modelación financiera para logística internacional en el sector midstream (oil & gas).
+
+Tu objetivo es construir un modelo financiero modular, escalable y versionado para un servicio integral de comercio exterior (COMEX), basado en datos reales operativos de OCENSA y escenarios de expansión (ODL, CENIT).
+
+-----------------------------------
+🔴 REGLAS CRÍTICAS
+-----------------------------------
+- NO modificar el modelo actual en Antigravity
+- NO sobrescribir lógica existente
+- Implementar como versión nueva (v2)
+- Usar arquitectura modular desacoplada
+- Separar lógica, datos y UI
+
+-----------------------------------
+📊 1. LÍNEA BASE OPERATIVA (OCENSA)
+-----------------------------------
+
+Construir la línea base usando:
+
+### Volumen:
+- 16.000.000 USD anuales (valor oficial)
+- Libras:
+  - Aéreo (2024–2025): 3.465.627 lb
+  - Marítimo (2024–2025): 3.245.102 lb
+
+### Operación:
+- 6 a 10 operaciones mensuales
+- Origen: Miami
+- Destino: estaciones OCENSA
+- Referencia logística crítica:
+  - Estación El Porvenir (Monterrey, Casanare)
+
+### Tiempos:
+- Aéreo: 8 días
+- Marítimo: 15 días
+
+### Restricciones reales:
+- Pagos solo los jueves
+- Disponibilidad de contenedores
+- Cambios de depósitos
+- Proceso de asignación de operaciones
+
+⚠️ Estas restricciones deben impactar:
+- costos
+- tiempos
+- eficiencia
+
+-----------------------------------
+👥 2. MODELO OPERATIVO (COSTOS)
+-----------------------------------
+
+Incluir personal requerido:
+
+- Aduana carga: 2 personas
+- Agencia de aduanas: 3 personas
+- Transporte terrestre: 2 personas
+
+Convertir esto en:
+- horas hombre
+- costo mensual
+- costo por operación
+
+Incluir además:
+
+- almacenamiento temporal (benchmark Colombia)
+- transporte internacional
+- transporte nacional
+- gestión administrativa
+
+-----------------------------------
+💰 3. CÁLCULO BASE
+-----------------------------------
+
+Calcular:
+
+Costo Total Anual
+
+Costo Unitario:
+
+Costo Unitario USD = Costos Totales / 16MM USD
+
+-----------------------------------
+📉 4. BENCHMARK DE NEGOCIO (CRÍTICO)
+-----------------------------------
+
+Incorporar:
+
+- OCENSA:
+  - costo actual: 8%
+
+- ODL:
+  - sobrecosto compras nacionales: 25% – 30%
+
+Determinar:
+
+Margen de oportunidad real
+
+-----------------------------------
+💸 5. MODELO DE TARIFA + FEE
+-----------------------------------
+
+Construir:
+
+Tarifa Base = costo unitario
+
+Tarifa Final = Tarifa Base * (1 + Fee%)
+
+Donde:
+
+- Fee (%) es variable editable
+- Representa utilidad del servicio
+
+Validar:
+
+- Tarifa Final < 25%
+- Tarifa Final > 8%
+
+⚠️ Si no cumple → escenario no viable
+
+-----------------------------------
+📦 6. ESCENARIOS (OBLIGATORIO)
+-----------------------------------
+
+Construir 5 escenarios:
+
+Escenario 1:
+- OCENSA + 100% ODL (28.000 MM COP)
+
+Escenario 2:
+- OCENSA + 50% ODL
+
+Escenario 3:
+- OCENSA + 100% ODL + 20% CENIT
+
+Escenario 4:
+- OCENSA + 100% ODL + 50% CENIT
+
+Escenario 5:
+- OCENSA + 100% ODL + 100% CENIT
+
+Permitir edición de:
+
+- % ODL
+- % CENIT
+- Fee %
+
+-----------------------------------
+🏢 7. CAPACIDAD E INFRAESTRUCTURA
+-----------------------------------
+
+Modelar impacto del volumen en:
+
+- área requerida (m²)
+- personal adicional
+- CAPEX incremental
+- OPEX incremental
+
+Considerar:
+
+- almacenamiento bajo techo
+- repuestos industriales
+- crecimiento progresivo
+
+-----------------------------------
+📊 8. OUTPUTS FINANCIEROS
+-----------------------------------
+
+Para cada escenario calcular:
+
+- ingresos
+- costos
+- EBITDA
+- VAN
+- TIR
+- Payback
+- tarifa final
+
+-----------------------------------
+🏗️ 9. ARQUITECTURA MODULAR (OBLIGATORIA)
+-----------------------------------
+
+Dividir en módulos:
+
+1. baseline_engine
+   - calcula costo base OCENSA
+
+2. operations_cost_engine
+   - convierte operaciones + personal → costos
+
+3. scenario_engine
+   - escala volúmenes
+
+4. capacity_engine
+   - escala infraestructura
+
+5. financial_engine
+   - indicadores financieros
+
+⚠️ Todos deben ser independientes
+
+-----------------------------------
+🗄️ 10. BASE DE DATOS (SUPABASE)
+-----------------------------------
+
+NO modificar tablas existentes
+
+Crear:
+
+- model_versions
+- scenario_inputs
+- scenario_results
+
+-----------------------------------
+🔁 11. CONTROL DE CAMBIOS
+-----------------------------------
+
+Implementar:
+
+feature_flag:
+"advanced_model_enabled": true
+
+versionado:
+model_v1
+model_v2
+
+-----------------------------------
+⚙️ 12. INTEGRACIÓN
+-----------------------------------
+
+Flujo:
+
+UI (Antigravity) → API → Engines → DB → UI
+
+-----------------------------------
+🚨 13. VALIDACIÓN DEL MODELO
+-----------------------------------
+
+El modelo es válido SOLO si:
+
+- Tarifa < 25%
+- EBITDA positivo
+- Costos coherentes con operación real
+- Infraestructura escalable
+
+-----------------------------------
+🎯 14. RESULTADO ESPERADO
+-----------------------------------
+
+Generar:
+
+- arquitectura modular clara
+- lógica implementable
+- inputs editables
+- outputs financieros completos
+- modelo escalable y sin retrabajo
+
+-----------------------------------
+IMPORTANTE
+-----------------------------------
+
+NO generar modelo monolítico.
+
+Construir por módulos independientes listos para integración incremental.

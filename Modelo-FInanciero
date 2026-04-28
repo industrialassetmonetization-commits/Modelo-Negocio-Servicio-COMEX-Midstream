@@ -1,0 +1,134 @@
+Actúa como un experto en modelación financiera, logística de hidrocarburos (midstream) y estructuración de negocios en Zonas Francas en Colombia.
+
+Necesito construir un modelo financiero detallado para un servicio integral de gestión de comercio exterior enfocado en empresas del segmento midstream (oleoductos y transporte de hidrocarburos), bajo un esquema donde una empresa tipo OCENSA:
+
+1. Adquiere una bodega en Zona Franca (Barranquilla o Cartagena, Colombia).
+2. Administra directamente la operación logística.
+3. Genera ingresos mediante:
+   - Servicio de tránsito de materiales importados.
+   - Almacenamiento temporal.
+   - Servicios de despacho y nacionalización.
+   - Servicios de valor agregado (opcional: picking, inspección, acondicionamiento).
+
+El modelo debe considerar referencias reales del mercado logístico en Zonas Francas en Colombia. Así como la información que te proporciono a continuación y en la oferta OCENSA13.06.2026.pdf:
+
+-----------------------------------
+🔹 1. SUPUESTOS BASE DEL MODELO
+-----------------------------------
+- Área de bodega: 2.000 m²
+- Ubicación: Zona Franca Barranquilla o Cartagena
+- Tipo de operación: Usuario operador / usuario industrial de servicios
+
+-----------------------------------
+🔹 2. INVERSIÓN INICIAL (CAPEX)
+-----------------------------------
+Incluir:
+- Compra de bodega (estimar valor por m² en Zona Franca). Tenemos una cotizacion de bodega y terreno en Zona Franca Barranquilla por 1.760.011.600 COP
+- Adecuaciones (rackeo, oficinas, sistemas, seguridad)
+- Equipos logísticos (montacargas, estantería, etc.)
+- Capital de trabajo inicial
+
+-----------------------------------
+🔹 3. COSTOS FIJOS MENSUALES (OPEX)
+-----------------------------------
+Incluir estimaciones realistas para Colombia:
+
+- Administración: 835 COP/m²
+- Usuario operador Zona Franca: 991 COP/m²
+- Vigilancia 24/7:
+   * Considerar turnos rotativos (mínimo 3-4 guardas)
+   * Costos legales en Colombia (salario + prestaciones + recargos nocturnos)
+- Mantenimiento:
+   * Bodega (infraestructura)
+   * Áreas externas (rocería)
+- Servicios públicos
+- Seguros
+- Personal operativo y administrativo
+
+-----------------------------------
+🔹 4. INGRESOS DEL MODELO
+-----------------------------------
+Construir estructura de ingresos basada en:
+
+1. Almacenamiento:
+   - Tarifa por m² o por posición
+   - Tarifa por día / mes
+   - Benchmark de operadores logísticos en Colombia
+
+2. Tránsito aduanero:
+   - Tarifa por operación
+   - Tarifa por tonelada o volumen
+
+3. Servicios logísticos:
+   - Recepción
+   - Despacho
+   - Manipulación
+   - Inspección
+
+4. Servicios adicionales:
+   - Cross docking
+   - Acondicionamiento
+   - Gestión documental
+
+-----------------------------------
+🔹 5. DEMANDA Y UTILIZACIÓN
+-----------------------------------
+- Definir escenarios:
+   * Conservador
+   * Base
+   * Optimista
+
+- Variables clave:
+   - % ocupación de bodega
+   - Rotación de inventario
+   - Número de operaciones mensuales
+
+-----------------------------------
+🔹 6. SALIDAS DEL MODELO
+-----------------------------------
+El modelo debe incluir:
+
+- Estado de resultados proyectado (5-10 años)
+- Flujo de caja
+- EBITDA
+- VAN (Valor Presente Neto)
+- TIR
+- Payback
+
+-----------------------------------
+🔹 7. ANÁLISIS DE SENSIBILIDAD
+-----------------------------------
+Evaluar impacto en:
+- Nivel de ocupación
+- Tarifas
+- Costos operativos
+- Inversión inicial
+
+-----------------------------------
+🔹 8. BENCHMARK
+-----------------------------------
+Incluir referencias de:
+- Operadores logísticos en Zonas Francas en Colombia
+- Tarifas promedio de almacenamiento y servicios
+
+-----------------------------------
+🔹 9. FORMATO DE ENTREGA
+-----------------------------------
+- Estructura tipo Excel (hojas separadas):
+   1. Supuestos
+   2. CAPEX
+   3. OPEX
+   4. Ingresos
+   5. Proyecciones
+   6. Indicadores financieros
+   7. Sensibilidades
+
+- Explicar cada fórmula clave
+- Incluir recomendaciones estratégicas del modelo
+
+-----------------------------------
+🔹 10. NIVEL DE DETALLE
+-----------------------------------
+- Nivel experto (consultoría)
+- Supuestos claros y justificables
+- Enfoque en toma de decisiones (no solo cálculo)
